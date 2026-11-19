@@ -1,39 +1,13 @@
 """Run local phishing detection on a CSV dataset."""
 
 import argparse
-import csv
-import json
 from pathlib import Path
 import time
 
 from ollama import Client, ResponseError
 
+from .dataset import DEFAULT_TRIAL_INPUT, PROJECT_ROOT, load_emails, save_results
 from .detector import SYSTEM_PROMPT, analyze_email
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-
-def load_emails(path: Path) -> list[dict[str, str]]:
-    csv.field_size_limit(100_000_000)
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        reader = csv.DictReader(source)
-        if not {"email_text", "label"}.issubset(reader.fieldnames or []):
-            raise ValueError("CSV must contain email_text and label columns.")
-        rows = list(reader)
-    if not rows:
-        raise ValueError("CSV has no email records.")
-    for number, row in enumerate(rows, 1):
-        if row.get("label") not in ("0", "1") or not row.get("email_text", "").strip():
-            raise ValueError(f"Invalid label or empty email_text in record {number}.")
-    return rows
-
-
-def save_results(path: Path, payload: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    temporary.replace(path)
-
 
 def save_report(path: Path, payload: dict) -> None:
     """Write a readable summary alongside the machine-readable results."""
@@ -85,9 +59,9 @@ def save_report(path: Path, payload: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Analyze CSV emails with local Ollama.")
-    parser.add_argument("--input", type=Path, default=PROJECT_ROOT / "data/raw/train1.csv")
-    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "outputs/train1_results.json")
-    parser.add_argument("--model", default="qwen3:1.7b")
+    parser.add_argument("--input", type=Path, default=DEFAULT_TRIAL_INPUT)
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "outputs/train100_qwen4b_results.json")
+    parser.add_argument("--model", default="qwen3:4b-instruct-2507-q4_K_M")
     args = parser.parse_args()
     if args.output.resolve() == args.input.resolve():
         parser.error("Output must not overwrite the input CSV.")

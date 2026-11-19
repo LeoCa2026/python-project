@@ -10,8 +10,11 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "ollama>=0.6.3",
+    "numpy>=2.4.6",
+    "scipy>=1.17.1",
 ]
 
 [project.scripts]
 python-project = "python_project.__main__:main"
+python-project-baseline = "python_project.baseline:main"
 

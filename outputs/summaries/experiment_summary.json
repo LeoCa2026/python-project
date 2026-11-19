@@ -1,0 +1,297 @@
+{
+  "notes": [
+    "Development samples derived from the training set; not independent final test results.",
+    "Classification metrics exclude failed records; processing coverage is reported separately.",
+    "This summary excludes email subjects, quotations, model-written reasons and absolute local file paths."
+  ],
+  "experiments": [
+    {
+      "source_result_file": "baseline_train100_first100_results.json",
+      "model": "TF-IDF + Logistic Regression",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 100,
+      "failed": 0,
+      "correct": 100,
+      "confusion_matrix": {
+        "tn": 92,
+        "fp": 0,
+        "fn": 0,
+        "tp": 8
+      },
+      "accuracy_on_successful": 1.0,
+      "correct_across_all_attempts": 1.0,
+      "phishing_precision": 1.0,
+      "phishing_recall": 1.0,
+      "phishing_f1": 1.0,
+      "coverage": 1.0,
+      "failure_categories": {},
+      "options": {
+        "tfidf": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "smooth_idf": true,
+          "norm": "l2"
+        },
+        "logistic_regression": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "solver": "L-BFGS-B",
+          "max_iter": 1000
+        }
+      },
+      "elapsed_seconds_sum": null,
+      "training_seconds": 12.823481399973389,
+      "prediction_seconds": 0.019690200046170503,
+      "training_records": 16612,
+      "excluded_training_records": 100
+    },
+    {
+      "source_result_file": "train100_gemma3_results.json",
+      "model": "gemma3:4b",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 100,
+      "failed": 0,
+      "correct": 47,
+      "confusion_matrix": {
+        "tn": 39,
+        "fp": 53,
+        "fn": 0,
+        "tp": 8
+      },
+      "accuracy_on_successful": 0.47,
+      "correct_across_all_attempts": 0.47,
+      "phishing_precision": 0.13114754098360656,
+      "phishing_recall": 1.0,
+      "phishing_f1": 0.2318840579710145,
+      "coverage": 1.0,
+      "failure_categories": {},
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 2065.96,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    },
+    {
+      "source_result_file": "train100_llama32_results.json",
+      "model": "llama3.2:3b",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 96,
+      "failed": 4,
+      "correct": 72,
+      "confusion_matrix": {
+        "tn": 66,
+        "fp": 22,
+        "fn": 2,
+        "tp": 6
+      },
+      "accuracy_on_successful": 0.75,
+      "correct_across_all_attempts": 0.72,
+      "phishing_precision": 0.21428571428571427,
+      "phishing_recall": 0.75,
+      "phishing_f1": 0.3333333333333333,
+      "coverage": 0.96,
+      "failure_categories": {
+        "invalid_evidence": 4
+      },
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 1382.01,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    },
+    {
+      "source_result_file": "train100_phi4mini_results.json",
+      "model": "phi4-mini:3.8b",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 100,
+      "failed": 0,
+      "correct": 52,
+      "confusion_matrix": {
+        "tn": 44,
+        "fp": 48,
+        "fn": 0,
+        "tp": 8
+      },
+      "accuracy_on_successful": 0.52,
+      "correct_across_all_attempts": 0.52,
+      "phishing_precision": 0.14285714285714285,
+      "phishing_recall": 1.0,
+      "phishing_f1": 0.25,
+      "coverage": 1.0,
+      "failure_categories": {},
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 1434.16,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    },
+    {
+      "source_result_file": "train100_qwen4b_results.json",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 98,
+      "failed": 2,
+      "correct": 92,
+      "confusion_matrix": {
+        "tn": 84,
+        "fp": 6,
+        "fn": 0,
+        "tp": 8
+      },
+      "accuracy_on_successful": 0.9387755102040817,
+      "correct_across_all_attempts": 0.92,
+      "phishing_precision": 0.5714285714285714,
+      "phishing_recall": 1.0,
+      "phishing_f1": 0.7272727272727273,
+      "coverage": 0.98,
+      "failure_categories": {
+        "timeout": 1,
+        "context_limit": 1
+      },
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 2110.32,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    },
+    {
+      "source_result_file": "train100_qwen8b_results.json",
+      "model": "qwen3:8b",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 100,
+      "failed": 0,
+      "correct": 92,
+      "confusion_matrix": {
+        "tn": 85,
+        "fp": 7,
+        "fn": 1,
+        "tp": 7
+      },
+      "accuracy_on_successful": 0.92,
+      "correct_across_all_attempts": 0.92,
+      "phishing_precision": 0.5,
+      "phishing_recall": 0.875,
+      "phishing_f1": 0.6363636363636364,
+      "coverage": 1.0,
+      "failure_categories": {},
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 3717.88,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    },
+    {
+      "source_result_file": "train100_results.json",
+      "model": "qwen3:1.7b",
+      "input_file": "train100.csv",
+      "total_records": 100,
+      "processed": 100,
+      "successful": 100,
+      "failed": 0,
+      "correct": 89,
+      "confusion_matrix": {
+        "tn": 86,
+        "fp": 6,
+        "fn": 5,
+        "tp": 3
+      },
+      "accuracy_on_successful": 0.89,
+      "correct_across_all_attempts": 0.89,
+      "phishing_precision": 0.3333333333333333,
+      "phishing_recall": 0.375,
+      "phishing_f1": 0.35294117647058826,
+      "coverage": 1.0,
+      "failure_categories": {},
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 877.98,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    },
+    {
+      "source_result_file": "train1_llama32_results.json",
+      "model": "llama3.2:3b",
+      "input_file": "train1.csv",
+      "total_records": 10,
+      "processed": 10,
+      "successful": 10,
+      "failed": 0,
+      "correct": 7,
+      "confusion_matrix": {
+        "tn": 6,
+        "fp": 3,
+        "fn": 0,
+        "tp": 1
+      },
+      "accuracy_on_successful": 0.7,
+      "correct_across_all_attempts": 0.7,
+      "phishing_precision": 0.25,
+      "phishing_recall": 1.0,
+      "phishing_f1": 0.4,
+      "coverage": 1.0,
+      "failure_categories": {},
+      "options": {
+        "temperature": 0,
+        "num_ctx": 4096,
+        "num_predict": 600,
+        "think": false
+      },
+      "elapsed_seconds_sum": 121.84,
+      "training_seconds": null,
+      "prediction_seconds": null,
+      "training_records": null,
+      "excluded_training_records": null
+    }
+  ]
+}
