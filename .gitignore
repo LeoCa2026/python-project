@@ -37,12 +37,8 @@ Thumbs.db
 data/raw/train.csv
 data/raw/train1000.csv
 
-# Keep other raw result files local; explicitly selected experiment reports follow.
+# Keep email subjects, quotations and model-written reasons in local result files.
 outputs/*.json
 outputs/*.md
 !outputs/baseline_train100_first100_results.json
 !outputs/baseline_train100_first100_results.md
-
-# Final baseline test-set reports selected for publication.
-!outputs/baseline_test_results.json
-!outputs/baseline_test_results.md

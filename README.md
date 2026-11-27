@@ -191,7 +191,7 @@ Phi-4 Mini 和 Gemma 3 4B 的 100 封对照，以及 Llama 的 10 封试跑。
 基线逐条预测和汇总也已保存在 `outputs/baseline_train100_first100_results.json`
 及对应 Markdown 文件中。
 这些是训练集样本上的开发实验，不是独立测试集上的最终性能。
-这些早期开发实验的大模型原始报告仍保留在本地，默认不提交到 GitHub。
+大模型的原始报告仍保留在本地，默认不提交到 GitHub。
 已有报告不会因代码或默认设置改变而自动更新，重新运行时请用单独的
 `--output` 文件名保留旧结果。
 
@@ -227,13 +227,10 @@ uv run --locked python -m python_project
 `outputs/figures/`。CSV 只包含汇总指标、计数和源文件校验值，不包含邮件内容。
 这些最终测试集图表与 `outputs/summaries/` 中较早的训练样本开发实验分别保存。
 
-TF-IDF 基线的完整测试结果已保存到仓库的
-`outputs/baseline_test_results.json` 和 `outputs/baseline_test_results.md`，
-包括逐封预测、汇总指标和模型配置，不包含邮件主题、原文引用或模型理由。
-五个 LLM 的原始测试结果 JSON 和 Markdown 报告仍保留在本地 `outputs/`；
-这些报告包含邮件主题、引用及模型理由。重新生成全部对比图前，需要将这
-五份 LLM JSON 复制到本机 `outputs/`，具体文件名及运行命令见
-[绘图说明](scripts/README.md)。例如，在项目根目录运行：
+六份原始测试结果 JSON 和对应 Markdown 报告保留在本地 `outputs/`，
+默认不提交到 GitHub。重新生成图表前，需要自行将原始 JSON 文件复制到本机
+`outputs/`；具体文件名及六张图的运行命令见 [绘图说明](scripts/README.md)。
+例如，在项目根目录运行：
 
 ```powershell
 uv run --locked --group plotting python scripts/plot_figure1_f1.py --results-dir outputs
@@ -244,7 +241,3 @@ uv run --locked --group plotting python scripts/plot_figure1_f1.py --results-dir
 尝试处理的邮件。Figure 5 按引用条数计算，Figure 6 按成功分析的邮件封数计算，
 没有引用的邮件仍计入 Figure 6 的分母。原文匹配仅检查文字是否存在，不代表
 引用必然支持判断，也不能将未匹配率直接解释为幻觉率。
-
-本地原始 LLM Markdown 报告中的训练样本提示来自旧的通用报告模板；
-`test_*` 报告实际对应 JSON 的 `input_file` 所记录的 `test.csv`。
-原始实验文件按运行结果保留，没有为绘图修改其内容。
