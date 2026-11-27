@@ -40,5 +40,3 @@ data/raw/train1000.csv
 # Keep email subjects, quotations and model-written reasons in local result files.
 outputs/*.json
 outputs/*.md
-!outputs/baseline_train100_first100_results.json
-!outputs/baseline_train100_first100_results.md

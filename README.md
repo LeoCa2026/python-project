@@ -188,8 +188,8 @@ uv run --locked python -m python_project.baseline --input data/raw/test.csv --li
 只保存统计结果，不包含邮件主题、原文引用或模型生成的理由。汇总涵盖
 TF-IDF＋逻辑回归、Qwen 1.7B、Qwen 4B Instruct、Qwen 8B、Llama 3.2 3B、
 Phi-4 Mini 和 Gemma 3 4B 的 100 封对照，以及 Llama 的 10 封试跑。
-基线逐条预测和汇总也已保存在 `outputs/baseline_train100_first100_results.json`
-及对应 Markdown 文件中。
+基线逐条预测和汇总保留在本地 `outputs/baseline_train100_first100_results.json`
+及对应 Markdown 文件中，不再提交到 GitHub。
 这些是训练集样本上的开发实验，不是独立测试集上的最终性能。
 大模型的原始报告仍保留在本地，默认不提交到 GitHub。
 已有报告不会因代码或默认设置改变而自动更新，重新运行时请用单独的
