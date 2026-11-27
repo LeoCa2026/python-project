@@ -207,3 +207,37 @@ uv run --locked python -m python_project
 程序通过 `http://localhost:11434` 连接当前电脑上的 Ollama。`--model` 可以覆盖默认的 4B Instruct；指定其他模型时，建议同时用 `--output` 指定单独的结果文件。
 
 当前请求等待超时仍为 180 秒，上下文容量仍为 4096 token；较长邮件可能超过容量限制。单条请求失败会记录错误并继续处理下一条。程序再次运行会从第一条开始，覆盖指定位置的旧结果；如需保留旧结果，可用 `--output` 指定新的文件名。
+
+## 最终测试集统计图
+
+`scripts/` 中的六个 matplotlib 脚本用于绘制最终报告的统计图。
+图表基于新电脑上六种方法对同一份 `test.csv` 的运行结果，测试集包含
+3,365 封邮件（250 封钓鱼邮件、3,115 封正常邮件）。
+
+| Figure | 内容 | 图片 |
+| --- | --- | --- |
+| 1 | 六种方法的钓鱼 F1 | [Figure 1](outputs/figures/figure1_phishing_f1.png) |
+| 2 | 六种方法的 Precision 与 Recall | [Figure 2](outputs/figures/figure2_precision_recall.png) |
+| 3 | 六种方法的误报率 | [Figure 3](outputs/figures/figure3_false_positive_rate.png) |
+| 4 | 六种方法的处理覆盖率 | [Figure 4](outputs/figures/figure4_processing_coverage.png) |
+| 5 | 五个 LLM 的引用级匹配率 | [Figure 5](outputs/figures/figure5_quote_matching.png) |
+| 6 | 五个 LLM 的邮件级匹配率 | [Figure 6](outputs/figures/figure6_email_matching.png) |
+
+每张图均提供 300 dpi PNG、矢量 PDF、英文图注和统计 CSV，保存在
+`outputs/figures/`。CSV 只包含汇总指标、计数和源文件校验值，不包含邮件内容。
+这些最终测试集图表与 `outputs/summaries/` 中较早的训练样本开发实验分别保存。
+
+六份原始测试结果 JSON 和对应 Markdown 报告保留在本地 `outputs/`，
+默认不提交到 GitHub。重新生成图表前，需要自行将原始 JSON 文件复制到本机
+`outputs/`；具体文件名及六张图的运行命令见 [绘图说明](scripts/README.md)。
+例如，在项目根目录运行：
+
+```powershell
+uv run --locked --group plotting python scripts/plot_figure1_f1.py --results-dir outputs
+```
+
+`plotting` 依赖组包含 matplotlib。绘图只读取保存的结果，不会再次运行大模型
+或训练基线。Figures 1–3 的分类指标排除处理失败的邮件；Figure 4 使用全部
+尝试处理的邮件。Figure 5 按引用条数计算，Figure 6 按成功分析的邮件封数计算，
+没有引用的邮件仍计入 Figure 6 的分母。原文匹配仅检查文字是否存在，不代表
+引用必然支持判断，也不能将未匹配率直接解释为幻觉率。

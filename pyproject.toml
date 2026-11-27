@@ -18,3 +18,8 @@ dependencies = [
 python-project = "python_project.__main__:main"
 python-project-baseline = "python_project.baseline:main"
 
+[dependency-groups]
+plotting = [
+    "matplotlib>=3.11.2",
+]
+
