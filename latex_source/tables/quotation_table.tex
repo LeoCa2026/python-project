@@ -1,0 +1,29 @@
+\centering
+\caption{Verbatim quotation matching by model.
+Counts show matched/total quotations and emails.
+Rates are percentages.}
+\label{tab:quotation}
+
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+Model & Quotes & Rate & Emails & Rate \\
+\midrule
+Qwen3-4B
+& 549/709 & 77.43 & 233/3,336 & 6.98 \\
+
+Phi-4-mini
+& 2,811/4,632 & 60.69 & 1,349/3,289 & 41.02 \\
+
+Llama 3.2
+& 3,350/6,173 & 54.27 & 1,520/3,340 & 45.51 \\
+
+Qwen3-1.7B
+& 4,116/8,026 & 51.28 & 2,069/3,342 & 61.91 \\
+
+Gemma 3
+& 3,234/7,688 & 42.07 & 1,507/3,349 & 45.00 \\
+\bottomrule
+\end{tabularx}

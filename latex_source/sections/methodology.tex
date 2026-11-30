@@ -1,5 +1,9 @@
 \subsection{Training and Test Data}
 
+\begin{table}[!t]
+    \input{tables/dataset_table}
+\end{table}
+
 We retained phishing emails from Nazario\_5.csv \cite{ref8} and legitimate emails from Enron.csv, Ling.csv, and SpamAssasin.csv \cite{ref9}. After removing two empty-body records and 357 duplicates identified by SHA-256 hashes of case- and whitespace-normalized bodies, 23,489 emails remained. We formed email\_text from the subject, sender, and original body, replacing missing fields with empty strings.
 
 To group near-duplicates, we lowercased bodies, standardized URLs and numbers, and collapsed whitespace. We computed unigram and bigram TF-IDF vectors (minimum document frequency of 2, up to 30,000 features) and used a brute-force search to examine 30 nearest-neighbor candidates per email, excluding self-pairs. Union-find merged emails linked by cosine similarity of at least 0.90.
@@ -13,6 +17,10 @@ For the midterm, we ran Qwen3-4B on the 16,712 emails in train.csv. We later use
 We fitted the vectorizer on train.csv using word unigrams and bigrams, up to 50,000 features, smoothed IDF, and L2 normalization. We reused the training vocabulary and IDF weights when transforming test.csv. Because phishing emails made up a small share of the training set, we used balanced class weights for logistic regression. We set $C = 1.0$ and used the L-BFGS-B solver with a 1,000-iteration limit. The baseline environment included NumPy \cite{ref10} and SciPy \cite{ref11}.
 
 \subsection{Local LLM Configuration}
+
+\begin{table}[!t]
+    \input{tables/model_table}
+\end{table}
 
 \label{subsec:local-llm}
 

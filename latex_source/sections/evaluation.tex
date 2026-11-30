@@ -2,15 +2,75 @@
 
 Table~\ref{tab:classification} reports the results on valid predictions, while its coverage column includes every attempt. That difference matters for the five LLMs because each left some test emails without a usable label. The logistic regression baseline returned a prediction for all 3,365 emails, so its classification scores cover the entire test file.
 
+\begin{table}[!t]
+    \input{tables/classification_table}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {figure1_phishing_f1.pdf}
+    \caption{Phishing-class F1 on each method's successful
+    analyses; $n$ is the number scored.
+    All methods attempted the same 3,365 emails.}
+    \label{fig:f1}
+\end{figure}
+
 Fig.~\ref{fig:f1} shows the phishing-class F1 ranking. Logistic regression achieved 96.31\%, and Qwen3-4B led the LLMs at 74.05\%. Fig.~\ref{fig:precision-recall} explains why a high recall score alone did not put Gemma 3 or Phi-4-mini near the top. Both detected most of the phishing emails they scored, but only a small share of their alerts were correct. Their precision was 11.41\% and 14.07\%, respectively.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {figure2_precision_recall.pdf}
+    \caption{Phishing precision (blue) and recall (orange).
+    Failed analyses are excluded;
+    $n$ counts each method's valid predictions.}
+    \label{fig:precision-recall}
+\end{figure}
 
 \subsection{False Alerts and Processing Coverage}
 
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {figure3_false_positive_rate.pdf}
+    \caption{False-positive rate,
+    $\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$.
+    The denominator counts successfully processed
+    legitimate emails. Lower values mean fewer false alerts.}
+    \label{fig:fpr}
+\end{figure}
+
 Fig.~\ref{fig:fpr} shows that the false-positive rate varied far more than coverage did. Among the LLMs, Qwen3-1.7B and Qwen3-4B had false-positive rates below 4\%. Llama 3.2 flagged 16.00\% of the legitimate emails it successfully processed. Phi-4-mini and Gemma 3 flagged 45.78\% and 61.59\%, respectively. Because legitimate emails made up most of the test file, these larger rates translated into many more alerts for a reviewer to check.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {figure4_processing_coverage.pdf}
+    \caption{Processing coverage on 3,365 attempts.
+    Blue denotes successful analyses and orange denotes failures.
+    Coverage is not accuracy.}
+    \label{fig:coverage}
+\end{figure}
 
 Fig.~\ref{fig:coverage} shows that all five LLMs returned valid predictions for more than 97\% of the test emails. Gemma 3 processed 3,349 emails, the most among the LLMs, but had the highest false-positive rate. Phi-4-mini left 76 emails without valid predictions, compared with 16 for Gemma 3. These results show that a model can return labels for nearly every email and still flag many legitimate messages.
 
 \subsection{Quotation Results by Model}
+
+\begin{table}[!t]
+    \input{tables/quotation_table}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {figure5_quote_matching.pdf}
+    \caption{Quotation-level verbatim matching.
+    Blue denotes exact matches and orange denotes nonmatches.
+    The denominator counts returned quotations.
+    Empty lists contribute no quotations.}
+    \label{fig:quote-match}
+\end{figure}
 
 As shown in Figs.~\ref{fig:quote-match} and~\ref{fig:email-match}, Qwen3-4B had the highest quotation-level match rate. Of the 709 quotations it returned, 549 appeared word for word in the original emails. Qwen3-1.7B returned more than eleven times as many quotations. A smaller share of those quotations matched, but it provided at least one match for 2,069 emails, compared with 233 for Qwen3-4B.
 
@@ -35,6 +95,17 @@ The methods ranked in the same order on the shared set. Logistic regression achi
 On the shared set, F1 was 0.08 percentage points higher for the baseline and 0.10 points higher for Qwen3-4B. Coverage still accounts for the attempts excluded from this comparison.
 
 \subsection{Evidence Availability Across Models}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {figure6_email_matching.pdf}
+    \caption{Email-level matching: the share of successful
+    analyses with at least one matching quotation.
+    Empty evidence lists remain in the denominator.
+    Text presence does not establish semantic support.}
+    \label{fig:email-match}
+\end{figure}
 
 Qwen3-4B returned a valid prediction for 3,336 emails. Of those, 247 included at least one quotation and 3,089 included none. Among the 247 emails with quotations, 233 had at least one verbatim match and 14 had no match. As a result, 94.33\% of the emails for which it chose to quote had a match, while only 6.98\% of all successfully processed emails did.
 

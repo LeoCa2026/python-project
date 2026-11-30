@@ -1,0 +1,23 @@
+\begin{minipage}[t]{\columnwidth}
+\captionof{table}{Dataset composition and use}
+\label{tab:dataset}
+\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+File & Legitimate & Phishing & Total \\
+\midrule
+train.csv & 15,672 & 1,040 & 16,712 \\
+test.csv & 3,115 & 250 & 3,365 \\
+\bottomrule
+\end{tabular*}
+\smallskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+File & Use \\
+\midrule
+train.csv & Midterm development and baseline training \\
+test.csv & Final evaluation of all six methods \\
+\bottomrule
+\end{tabularx}
+\end{minipage}

@@ -1,5 +1,15 @@
 \subsection{Phishing Email Classification}
 
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {architecture_benchmark.pdf}
+    \caption{Phishing detection benchmark architecture.
+    Labeled connectors show component access to training
+    and test data, prediction outputs, and evaluation results.}
+    \label{fig:benchmark}
+\end{figure}
+
 We treat phishing detection as a binary classification task. A label of 0 indicates a legitimate email, and a label of 1 indicates a phishing email. Fig.~\ref{fig:benchmark} shows how the TF-IDF logistic regression baseline and the five large language models (LLMs) receive the same test emails. For each method, we compare its predicted labels with the reference labels in the test file.
 
 The same request can appear in both classes. A bank may ask a customer to verify an account after a password reset, and a phishing email may make a similar request while claiming to come from that bank. To interpret the request, a reviewer needs to consider who the sender claims to be, what the message asks the recipient to do, and how that request fits the rest of the email \cite{ref1}. A detector's explanation can help by pointing to the words that prompted the alert. The reviewer can then read those words in context and decide how much weight to give them.
@@ -13,6 +23,17 @@ Term frequency--inverse document frequency (TF-IDF) represents each email using 
 Logistic regression learns a coefficient for each feature from the labeled training emails. It combines the feature values with those coefficients to estimate the probability that an email belongs to the phishing class. A threshold converts that estimate into a class label. When the model receives a test email, it uses the vocabulary and inverse document frequency weights already fitted on the training file. Words outside that vocabulary do not contribute to the prediction. This gives us a baseline for seeing how well wording patterns learned from the training emails carry over to the test file.
 
 \subsection{LLM Predictions and Explanations}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]
+        {architecture_quotation.pdf}
+    \caption{Local LLM and quotation verification architecture.
+    The Python client exchanges prompts and JSON replies
+    with Ollama and supplies original text and quotations
+    to the verifier.}
+    \label{fig:quotation-architecture}
+\end{figure}
 
 Fig.~\ref{fig:quotation-architecture} shows how the Python client sends the task instructions and email text to the local Ollama runtime. We use Ollama's structured output feature \cite{ref6} to request a predicted label, a short reason, and a list of quotations. The label records the decision, and the reason gives the model's explanation. The model can copy a passage from the email or leave the quotation list empty.
 

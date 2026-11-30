@@ -1,43 +1,5 @@
 \noindent
-\begin{minipage}[t]{3.5in}
-\captionof{table}{Dataset composition and use}
-\label{tab:dataset}
-\centering
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-File & Legitimate & Phishing & Total \\
-\midrule
-train.csv & 15,672 & 1,040 & 16,712 \\
-test.csv & 3,115 & 250 & 3,365 \\
-\bottomrule
-\end{tabular*}
-\smallskip
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-File & Use \\
-\midrule
-train.csv & Midterm development and baseline training \\
-test.csv & Final evaluation of all six methods \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\hfill
-\begin{minipage}[t]{3.5in}
-\captionof{table}{Ollama model tags used in the final evaluation}
-\label{tab:models}
-\centering
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}X@{}}
-\hline
-Model & Recorded Ollama tag \\
-\hline
-Qwen3-1.7B \cite{ref12} & qwen3:1.7b \\
-Qwen3-4B Instruct 2507 \cite{ref13} & qwen3:4b-\allowbreak instruct-\allowbreak 2507-\allowbreak q4\_K\_M \\
-Gemma 3 4B \cite{ref14} & gemma3:4b \\
-Llama 3.2 3B \cite{ref15} & llama3.2:3b \\
-Phi-4-mini 3.8B \cite{ref16} & phi4-\allowbreak mini:3.8b \\
-\hline
-\end{tabularx}
-\end{minipage}
+\input{tables/dataset_table}
+\hfill
+\input{tables/model_table}
 \par

@@ -1,0 +1,23 @@
+\noindent
+\begin{minipage}{\columnwidth}
+\captionof{table}{Classification performance and processing
+coverage. All values are percentages.}
+\label{tab:classification}
+\centering
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Method & Acc. & Prec. & Rec. & F1 & FPR & Cov. \\
+\midrule
+TF-IDF + LR & 99.44 & 93.58 & 99.20 & 96.31 & 0.55 & 100.00 \\
+Qwen3-4B & 95.50 & 64.85 & 86.29 & 74.05 & 3.76 & 99.14 \\
+Llama 3.2 & 83.08 & 26.34 & 71.66 & 38.52 & 16.00 & 99.26 \\
+Qwen3-1.7B & 91.56 & 37.91 & 23.67 & 29.15 & 3.07 & 99.32 \\
+Phi-4-mini & 57.10 & 14.07 & 92.68 & 24.42 & 45.78 & 97.74 \\
+Gemma 3 & 42.91 & 11.41 & 99.19 & 20.47 & 61.59 & 99.52 \\
+\bottomrule
+\end{tabularx}
+
+\end{minipage}
