@@ -98,14 +98,14 @@ Vancouver, British Columbia, Canada}}
 \clearpage
 \input{sections/conclusion}
 \clearpage
-\onecolumn
+\twocolumn
 \section*{Appendix A}
 % Insert a real screenshot AFTER all sources are uploaded to latex_source.
 % This review build deliberately does not fabricate evidence of an upload.
 \IfFileExists{figures/github_latex_source.png}{%
   \begin{figure}[!ht]\centering
-  \includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{github_latex_source.png}
-  \caption{LaTeX source directory in the project GitHub repository.}
+\includegraphics[width=\columnwidth]{github_latex_source.png}
+\caption{LaTeX source directory in the project GitHub repository.}
   \label{fig:github-source}\end{figure}}{}
 \clearpage
 \twocolumn
