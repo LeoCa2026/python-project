@@ -1,0 +1,114 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{array,tabularx,booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{capt-of}
+% Retain IEEEtran caption layout; the assignment explicitly requires 10 pt.
+\makeatletter
+\let\IEEEoriginalmakecaption\@makecaption
+\long\def\@makecaption#1#2{\begingroup
+  \let\footnotesize\normalsize\let\scshape\upshape
+  \IEEEoriginalmakecaption{#1}{#2}\endgroup}
+\makeatother
+\setlength{\emergencystretch}{1em}
+\graphicspath{{figures/}}
+\newcommand{\plotpanel}[3]{%
+  \begin{minipage}[t]{3.5in}\centering
+  \includegraphics[width=3.5in]{#1}
+  \captionof{figure}{#2}\label{#3}
+  \end{minipage}}
+\newcommand{\architecturepanel}[3]{%
+  \begin{minipage}[t]{3.5in}\centering
+  \includegraphics[width=3.5in]{#1}
+  \captionof{figure}{#2}\label{#3}
+  \end{minipage}}
+\title{Group 6: Explainable Phishing Email Detection\\Using Large Language Models}
+\author{\IEEEauthorblockN{Mingxian Shi, Xiao Wang, Lin Su, Yuting Chen, Bin Chen}
+\IEEEauthorblockA{Fairleigh Dickinson University\\
+CSCI6806 / Computer Sci Gr Capstone Project\\
+Vancouver, British Columbia, Canada}}
+\begin{document}
+\maketitle
+\begingroup\let\bfseries\mdseries
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\endgroup
+\clearpage
+\input{sections/introduction}
+\clearpage
+\twocolumn[{
+\section{Background}
+\architecturepanel{architecture_benchmark.pdf}
+{Phishing detection benchmark architecture. Labeled connectors show component access to training and test data, prediction outputs, and evaluation results.}
+{fig:benchmark}\hfill
+\architecturepanel{architecture_quotation.pdf}
+{Local LLM and quotation verification architecture. The Python client exchanges prompts and JSON replies with Ollama and supplies original text and quotations to the verifier.}
+{fig:quotation-architecture}
+\par
+\vspace{10pt}
+}]
+\input{sections/background}
+\clearpage
+\input{sections/related_work}
+\clearpage
+\twocolumn[{
+\section{Methodology}
+\input{tables/methodology_tables}
+\vspace{10pt}
+}]
+\input{sections/methodology}
+\clearpage
+% Original GitHub figures paired at section opening.
+\twocolumn[{
+\section{Evaluation}
+\input{tables/evaluation_tables}
+\par\vspace{10pt}\noindent
+\plotpanel{figure1_phishing_f1.pdf}
+{Phishing-class F1 on each method's successful analyses; $n$ is the number scored. All methods attempted the same 3,365 emails.}
+{fig:f1}\hfill
+\plotpanel{figure2_precision_recall.pdf}
+{Phishing precision (blue) and recall (orange). Failed analyses are excluded; $n$ counts each method's valid predictions.}
+{fig:precision-recall}
+}]
+\null\clearpage
+\twocolumn[{
+\plotpanel{figure3_false_positive_rate.pdf}
+{False-positive rate, $\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$. Here $n$ counts successfully processed legitimate emails. Lower is better.}
+{fig:fpr}\hfill
+\plotpanel{figure4_processing_coverage.pdf}
+{Processing coverage on 3,365 attempts. Blue denotes successful analyses and orange denotes failures. Coverage is not accuracy.}
+{fig:coverage}
+\par\vspace{10pt}\noindent
+\plotpanel{figure5_quote_matching.pdf}
+{Quotation-level verbatim matching. Blue denotes exact matches and orange denotes nonmatches; the denominator counts returned quotations. Empty lists contribute no quotations.}
+{fig:quote-match}\hfill
+\plotpanel{figure6_email_matching.pdf}
+{Email-level matching: the share of successful analyses with at least one matching quotation. Empty evidence lists remain in the denominator. Text presence does not establish semantic support.}
+{fig:email-match}
+\par\vspace{8pt}
+}]
+\input{sections/evaluation}
+\clearpage
+\input{sections/discussion}
+\clearpage
+\input{sections/conclusion}
+\clearpage
+\onecolumn
+\section*{Appendix A}
+% Insert a real screenshot AFTER all sources are uploaded to latex_source.
+% This review build deliberately does not fabricate evidence of an upload.
+\IfFileExists{figures/github_latex_source.png}{%
+  \begin{figure}[!ht]\centering
+  \includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{github_latex_source.png}
+  \caption{LaTeX source directory in the project GitHub repository.}
+  \label{fig:github-source}\end{figure}}{}
+\clearpage
+\twocolumn
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

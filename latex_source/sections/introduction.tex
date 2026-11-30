@@ -1,0 +1,27 @@
+\section{Introduction}
+
+Phishing emails often ask people to do things they would do in response to a legitimate message, such as verifying an account, paying an invoice, or resetting a password. An account verification request alone tells a reviewer little about whether the email is phishing. When a detector flags a message, a short explanation can help the reviewer see what prompted the alert. ChatSpamDetector uses a large language model (LLM) to provide a reason alongside its prediction \cite{ref1}.
+
+Earlier studies have tested whether LLMs can recognize the intent of an email \cite{ref2} and detect phishing in collections that include both human-written and AI-generated messages \cite{ref3}. In our midterm experiment, we wanted to see what a reviewer could check in the model's answer. Qwen3-4B frequently flagged legitimate emails, and many of the passages it quoted did not appear word for word in the original message. Sometimes the reason described an email as phishing even though the model had labeled it legitimate. That led us to evaluate the predicted label and the quoted evidence separately.
+
+For the final project, five local LLMs and a TF-IDF logistic regression baseline attempted the same 3,365 test emails, including 250 labeled as phishing. We trained the baseline on the 16,712 emails used in the midterm experiment. Each LLM was asked to give a label, a short reason, and up to three quotations when it found relevant text. Because most test emails were legitimate, we looked at how many phishing emails each method caught and how often it flagged a legitimate message. We also counted how many emails each method processed successfully.
+
+We included logistic regression to see how well a simpler method could classify the emails using patterns in their wording. For example, certain words or phrases may appear more often in phishing emails in the training file. The baseline learns from those patterns and returns a label. The LLMs also return a reason and can point to a passage in the message. Testing all six methods on the same emails gives us a common reference for their classification results.
+
+To check a quotation, we looked for the exact words in the email the model received. We counted how many returned quotations matched and how many successfully processed emails had at least one match. A model that quotes only occasionally can score well on the first measure while giving reviewers little to look up across the test set. Even an exact quotation needs to be read in context. A copied request to verify an account may give little reason to call the email phishing. Prior work on source attribution and citation quality makes a similar distinction \cite{ref4}, \cite{ref5}.
+
+A wrong label and a failed response also have different consequences. If a model flags a legitimate email, the reviewer receives an alert and can check the message. If the response has no usable label, the email is left undecided. Because the methods did not always fail on the same emails, we also compared their F1 scores on the subset that all six successfully processed.
+
+Our comparison uses the email text available in the test file. In practice, a reviewer might also check the sender's address or ask whether the recipient was expecting the request. Within the available text, we wanted to know how well each method could classify the message and how often the LLMs could give a reviewer a passage they could locate in the message.
+
+Our main contributions are as follows.
+
+\begin{itemize}
+
+\item We compare five local LLMs with a TF-IDF logistic regression baseline and report classification performance alongside processing coverage.
+
+\item We recalculate phishing-class F1 on the 3,220 emails that all six methods successfully processed. Logistic regression ranks first overall, and Qwen3-4B leads the LLMs under both scoring procedures.
+
+\item We measure quotation matching at two levels. Qwen3-4B copies the largest share of its returned quotations verbatim, while Qwen3-1.7B provides at least one matching quotation for the largest share of successfully processed emails.
+
+\end{itemize}

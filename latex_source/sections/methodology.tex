@@ -1,0 +1,31 @@
+\subsection{Training and Test Data}
+
+We retained phishing emails from Nazario\_5.csv \cite{ref8} and legitimate emails from Enron.csv, Ling.csv, and SpamAssasin.csv \cite{ref9}. After removing two empty-body records and 357 duplicates identified by SHA-256 hashes of case- and whitespace-normalized bodies, 23,489 emails remained. We formed email\_text from the subject, sender, and original body, replacing missing fields with empty strings.
+
+To group near-duplicates, we lowercased bodies, standardized URLs and numbers, and collapsed whitespace. We computed unigram and bigram TF-IDF vectors (minimum document frequency of 2, up to 30,000 features) and used a brute-force search to examine 30 nearest-neighbor candidates per email, excluding self-pairs. Union-find merged emails linked by cosine similarity of at least 0.90.
+
+We recombined the initial split and used GroupShuffleSplit with seed 42 in two stages to allocate 70\% of groups to training and divide the rest equally between validation and testing, without class stratification. We did not use the 3,412 validation emails. No similarity group or normalized body crossed splits, and the training and test files shared no exact email\_text matches. Table~\ref{tab:dataset} gives the class counts and file uses.
+
+For the midterm, we ran Qwen3-4B on the 16,712 emails in train.csv. We later used that file to fit the supervised baseline. Although the group split kept detected near-duplicates together, emails across splits could still share a template or differ by only a few words.
+
+\subsection{TF-IDF Logistic Regression Baseline}
+
+We fitted the vectorizer on train.csv using word unigrams and bigrams, up to 50,000 features, smoothed IDF, and L2 normalization. We reused the training vocabulary and IDF weights when transforming test.csv. Because phishing emails made up a small share of the training set, we used balanced class weights for logistic regression. We set $C = 1.0$ and used the L-BFGS-B solver with a 1,000-iteration limit. The baseline environment included NumPy \cite{ref10} and SciPy \cite{ref11}.
+
+\subsection{Local LLM Configuration}
+
+\label{subsec:local-llm}
+
+We ran the five models in Table~\ref{tab:models} on Bin Chen's Windows 11 computer with a six-core AMD Ryzen 5 3600XT, 16 GB of RAM, and an NVIDIA GeForce RTX 3060 for inference. The Python 3.11.17 client used Ollama 0.40.17 with temperature 0, a 4,096-token context window, a 600-token output limit, and think=false.
+
+The client sent the same instructions to each model, with the email text in a separate message. Ollama's structured output \cite{ref6} requested a label (0 for legitimate, 1 for phishing), a short English reason, and an evidence list of zero to three verbatim passages in the email's original language.
+
+\subsection{Scoring and Quotation Checks}
+
+All six methods attempted the same 3,365 test emails. The test set included 250 phishing emails. We verified that the six result files contained the same row IDs and reference labels in the same order. Classification metrics used predictions with a usable label. Coverage was the share of all attempts with a usable label, regardless of whether evidence was returned. Because methods could fail on different emails, we also computed phishing-class F1 on a common set of 3,220 emails with usable predictions from all six methods.
+
+We checked each quotation for an exact match in the text sent to the model. The quotation-level rate was the share of returned passages that matched. The email-level rate was the share of successfully processed emails with at least one matching quotation, including emails with empty evidence lists in the denominator. An email with several matching quotations counted once toward the email-level rate.
+
+\subsection{Reproducing the Comparison}
+
+The baseline can be refitted on train.csv, and all six methods can be rerun on test.csv. The LLM runs use the original prompt, the model tags in Table~\ref{tab:models}, and the settings in Section~\ref{subsec:local-llm}. Row IDs and reference labels allow the results to be aligned even when a run produces no usable label. The quotation check can be repeated by comparing the returned passages with the exact email text sent to each model.

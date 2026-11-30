@@ -1,0 +1,33 @@
+\subsection{Phishing Email Classification}
+
+We treat phishing detection as a binary classification task. A label of 0 indicates a legitimate email, and a label of 1 indicates a phishing email. Fig.~\ref{fig:benchmark} shows how the TF-IDF logistic regression baseline and the five large language models (LLMs) receive the same test emails. For each method, we compare its predicted labels with the reference labels in the test file.
+
+The same request can appear in both classes. A bank may ask a customer to verify an account after a password reset, and a phishing email may make a similar request while claiming to come from that bank. To interpret the request, a reviewer needs to consider who the sender claims to be, what the message asks the recipient to do, and how that request fits the rest of the email \cite{ref1}. A detector's explanation can help by pointing to the words that prompted the alert. The reviewer can then read those words in context and decide how much weight to give them.
+
+A confusion matrix groups valid predictions into four outcomes. A true positive is a phishing email correctly labeled as phishing, and a false positive is a legitimate email incorrectly labeled as phishing. A true negative is a legitimate email correctly labeled as legitimate, and a false negative is a phishing email incorrectly labeled as legitimate. We count attempts without a valid label separately when calculating processing coverage.
+
+\subsection{TF-IDF and Logistic Regression}
+
+Term frequency--inverse document frequency (TF-IDF) represents each email using numerical features. A word generally receives more weight if it appears frequently in the email and occurs in relatively few emails in the training collection. We use individual words and pairs of consecutive words. For example, the pair ``verify account'' captures a phrase that would be lost if ``verify'' and ``account'' were counted only as separate words.
+
+Logistic regression learns a coefficient for each feature from the labeled training emails. It combines the feature values with those coefficients to estimate the probability that an email belongs to the phishing class. A threshold converts that estimate into a class label. When the model receives a test email, it uses the vocabulary and inverse document frequency weights already fitted on the training file. Words outside that vocabulary do not contribute to the prediction. This gives us a baseline for seeing how well wording patterns learned from the training emails carry over to the test file.
+
+\subsection{LLM Predictions and Explanations}
+
+Fig.~\ref{fig:quotation-architecture} shows how the Python client sends the task instructions and email text to the local Ollama runtime. We use Ollama's structured output feature \cite{ref6} to request a predicted label, a short reason, and a list of quotations. The label records the decision, and the reason gives the model's explanation. The model can copy a passage from the email or leave the quotation list empty.
+
+We check these fields separately. For example, a model might label an email as legitimate while describing it as phishing in the reason. It might also return a valid label without quoting anything. We can still score the label when the quotation list is empty. If the response has no usable label, we count it as a failed attempt when calculating processing coverage.
+
+We used the same task instructions for all five models. For each quotation check, we used the exact email text sent to the model. This lets a reviewer locate the passage in the same version of the email the model classified.
+
+\subsection{Quotation Matching and Evaluation Metrics}
+
+The verifier checks whether each returned quotation appears word for word in the email supplied to the model. We measure this in two ways. The quotation-level match rate is the share of returned quotations that match. The email-level match rate is the share of successfully processed emails with at least one matching quotation. Emails with an empty quotation list still count in the denominator of the second measure. A model may copy accurately when it quotes and still provide a matching passage for only a small share of emails. Exact matching shows whether the reviewer can find the quoted words. Whether those words support the model's reason is a separate question \cite{ref4}, \cite{ref5}.
+
+The test file contains 3,115 legitimate emails and 250 phishing emails. Labeling every email as legitimate would give 92.57\% accuracy while missing all 250 phishing emails. We therefore report phishing precision, recall, and F1 alongside accuracy. Precision is the share of phishing alerts that are correct. Recall is the share of phishing emails with valid predictions that the method detects. F1 is the harmonic mean of precision and recall. The false-positive rate measures the share of legitimate emails with valid predictions that were incorrectly flagged. Processing coverage measures the share of all attempted emails for which the method returned a valid prediction.
+
+Precision and the false-positive rate look at false alerts from two directions. Precision starts with the emails the detector flagged and asks how many were actually phishing. The false-positive rate starts with the legitimate emails and asks how many were flagged by mistake. Since most emails in our test file are legitimate, even a low false-positive rate can produce a noticeable number of alerts that a reviewer has to check.
+
+Processing failures also affect how we read recall. If a phishing email receives no usable label, that attempt lowers coverage. Recall for that method is calculated using only phishing emails that received valid labels. Two methods can therefore have similar recall even when one leaves more phishing emails without a decision. We also compare F1 on the emails that all six methods successfully processed, so each score in that comparison uses the same set of messages.
+
+The two quotation measures count the same response differently. If a model returns three quotations and only one matches, the response contributes one match out of three at the quotation level. At the email level, it counts as one email with a match. A reviewer would have one passage they could locate in the original message.

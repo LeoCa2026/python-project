@@ -1,0 +1,27 @@
+\section{Discussion}
+
+\subsection{Classification and Review Workload}
+
+TF-IDF logistic regression had the highest phishing-class F1, even when all six methods were scored on the same emails. Qwen3-4B led the local LLMs, but it generated 116 false alerts compared with 17 for the baseline. For a team that checks each alert, that difference means 99 additional legitimate messages to review. Gemma 3 and Phi-4-mini caught a larger share of the phishing emails they scored than Qwen3-4B did, but they also flagged many more legitimate messages. These results show why the findings from earlier LLM studies \cite{ref1,ref2,ref3} need to be read alongside the test collection and the type of errors each detector makes.
+
+The choice of model also depends on what happens after an email is flagged. A missed phishing email may never reach a reviewer, while a false alert takes time away from other messages. A team with limited review capacity may find a long queue difficult to work through, even when the detector catches most phishing emails. Our results show the size of that trade-off on this test file. The preferred balance would depend on the volume of incoming mail and the cost of missing a phishing message.
+
+\subsection{What the Quotations Tell Us}
+
+Qwen3-4B copied most of its returned quotations exactly, yet it provided a matching passage for only 6.98\% of the emails it successfully processed. Qwen3-1.7B provided one much more often, although it missed most of the phishing emails it scored. For someone reviewing an alert, the two results answer different questions. Was the email classified correctly? Did the model point to text the reviewer can inspect? Even an exact quotation needs context. A routine account notice can contain the same request as a phishing email. As prior work on attribution suggests, readers still need to decide whether the quoted words support the explanation \cite{ref4}, \cite{ref5}.
+
+We also pooled the quotation scores across all emails with valid predictions. This tells us how often a reviewer can find a passage in the original message, but does not tell us how often a correctly flagged phishing email comes with a useful passage. A breakdown by true and false alerts would help show whether the explanation helps a reviewer confirm an alert or recognize that the detector made a mistake.
+
+\subsection{Limits of the Evaluation}
+
+All phishing emails came from Nazario\_5, while legitimate emails came from three other corpora. The baseline may have picked up recurring wording or formatting associated with those sources. We found no exact overlap between the training and test texts, but shared templates and near duplicates remain possible. The common-set comparison gives every method the same emails and leaves the source mix intact. The LLM results also reflect one prompt and one run per configuration. How much the rankings would change on different sources or under a different prompt remains open.
+
+Our test used the available email text. A reviewer might also check the sender's address or confirm that a request was expected. Those checks could change which messages are hard to classify. This matters when comparing our results with systems that also use email headers, such as ChatSpamDetector \cite{ref1}.
+
+\subsection{Six-Month Follow-Up}
+
+In the first two months, we would check for shared templates and prepare a separate test collection with legitimate and phishing emails from the same sources where possible. In months three and four, we would run the same models on the same emails with two prompts. Both would request a label and a reason, and only one would ask for quotations. Comparing the paired outputs would show whether asking for evidence changes the labels or increases the number of failed responses.
+
+In the final two months, two reviewers would independently check a sample of alerts. They would read the original email and decide whether the quoted passage supports the reason and whether it helps them assess the alert. We would record reviewer agreement and report results for false alerts and correctly flagged phishing emails separately.
+
+We would also record when a model provides no quotation at all. That would help us tell whether reviewers received useful evidence often enough for it to make a difference in practice. The follow-up would then compare classification errors, missing responses, and the quality of the explanations on the same set of messages.
