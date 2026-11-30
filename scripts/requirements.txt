@@ -1,0 +1,2 @@
+matplotlib>=3.9
+pymupdf>=1.24
